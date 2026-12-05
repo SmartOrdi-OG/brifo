@@ -40,9 +40,9 @@ export const ar = {
   back: 'رجوع',
 
   auth_intro: 'سجّل الدخول ببريدك الإلكتروني لتبدأ استخدام Brifo. سنرسل لك رمزًا تكتبه هنا، من دون كلمة مرور.',
-  auth_pricing_note: 'Brifo مجاني (الدليل، التقويم، المهام، التذكيرات). أما تصوير الرسائل وتحليلها بالذكاء الاصطناعي، وتوليد الردود، فيحتاج اشتراكًا بعد 7 أيام تجربة مجانية — 2.90 € شهريًا أو 20 € سنويًا، ويمكنك الإلغاء في أي وقت.',
+  auth_pricing_note: 'Brifo مجاني (الدليل، التقويم، المهام، التذكيرات). أما تصوير الرسائل وتحليلها بالذكاء الاصطناعي، وتوليد الردود، فيحتاج اشتراكًا بعد 7 أيام تجربة مجانية — 2.99 € شهريًا أو 20 € سنويًا، ويمكنك الإلغاء في أي وقت.',
   auth_tagline: 'صوّر أي رسالة ألمانية — وافهمها بلغتك خلال ثوانٍ',
-  auth_price_line: 'تجربة مجانية 7 أيام · ثم 2.90 € شهريًا · إلغاء في أي وقت',
+  auth_price_line: 'تجربة مجانية 7 أيام · ثم 2.99 € شهريًا · إلغاء في أي وقت',
   /** iOS: the App Store shows the price in the buyer's own currency, so the
    * sign-in screen does not repeat a euro figure that may not match it. */
   auth_price_line_ios: 'تجربة مجانية 7 أيام · إلغاء في أي وقت',
@@ -380,10 +380,10 @@ export const ar = {
   paywall_feature_organize: 'استخراج المواعيد والدفعات والمهل تلقائيًا',
   paywall_feature_reply: 'كتابة ردّ بالألمانية جاهز للإرسال',
   paywall_free_note: 'باقي التطبيق مجاني للجميع: التقويم، المهام، الدليل، والتذكيرات.',
-  paywall_annual_compare: 'بدلًا من 34.80 € لو دفعت شهريًا',
+  paywall_annual_compare: 'بدلًا من 35.88 € لو دفعت شهريًا',
   paywall_plan_monthly: 'شهري',
   paywall_plan_annual: 'سنوي',
-  paywall_price: '2.90 €',
+  paywall_price: '2.99 €',
   paywall_price_period: 'شهريًا',
   paywall_price_annual: '20 €',
   paywall_price_annual_period: 'سنويًا',
