@@ -41,9 +41,9 @@ export const de: TranslationTable = {
   back: 'Zurück',
 
   auth_intro: 'Melde dich mit deiner E-Mail an, um Brifo zu nutzen. Wir schicken dir einen Code, den du hier eingibst — kein Passwort nötig.',
-  auth_pricing_note: 'Brifo ist kostenlos (Ratgeber, Kalender, Aufgaben, Erinnerungen). Das Fotografieren und KI-Analysieren von Briefen sowie das Verfassen von Antworten erfordert nach 7 Tagen kostenloser Testphase ein Abo — 2,90 €/Monat oder 20 €/Jahr, jederzeit kündbar.',
+  auth_pricing_note: 'Brifo ist kostenlos (Ratgeber, Kalender, Aufgaben, Erinnerungen). Das Fotografieren und KI-Analysieren von Briefen sowie das Verfassen von Antworten erfordert nach 7 Tagen kostenloser Testphase ein Abo — 2,99 €/Monat oder 20 €/Jahr, jederzeit kündbar.',
   auth_tagline: 'Fotografiere jeden deutschen Brief — und verstehe ihn in Sekunden in deiner Sprache',
-  auth_price_line: '7 Tage gratis testen · danach 2,90 €/Monat · jederzeit kündbar',
+  auth_price_line: '7 Tage gratis testen · danach 2,99 €/Monat · jederzeit kündbar',
   /** iOS: the App Store shows the price in the buyer's own currency, so the
    * sign-in screen does not repeat a euro figure that may not match it. */
   auth_price_line_ios: '7 Tage gratis testen · jederzeit kündbar',
@@ -381,10 +381,10 @@ export const de: TranslationTable = {
   paywall_feature_organize: "Termine, Zahlungen und Fristen automatisch herauslesen",
   paywall_feature_reply: "Eine fertige Antwort auf Deutsch schreiben lassen",
   paywall_free_note: "Der Rest der App bleibt für alle kostenlos: Kalender, Aufgaben, Ratgeber und Erinnerungen.",
-  paywall_annual_compare: "statt 34,80 € bei monatlicher Zahlung",
+  paywall_annual_compare: "statt 35,88 € bei monatlicher Zahlung",
   paywall_plan_monthly: 'Monatlich',
   paywall_plan_annual: 'Jährlich',
-  paywall_price: '2,90 €',
+  paywall_price: '2,99 €',
   paywall_price_period: 'pro Monat',
   paywall_price_annual: '20 €',
   paywall_price_annual_period: 'pro Jahr',
