@@ -41,9 +41,9 @@ export const fa: TranslationTable = {
   back: 'بازگشت',
 
   auth_intro: 'با ایمیلت وارد شو تا استفاده از Brifo رو شروع کنی. یک کد برات می‌فرستیم که همین‌جا واردش می‌کنی، بدون رمز عبور.',
-  auth_pricing_note: 'Brifo رایگان است (راهنما، تقویم، کارها، یادآوری‌ها). عکس‌برداری و تحلیل نامه‌ها با هوش مصنوعی، و تولید پاسخ، بعد از ۷ روز آزمایشی رایگان نیاز به اشتراک دارد — ۲.۹۰ یورو در ماه یا ۲۰ یورو در سال، هر وقت خواستی می‌تونی لغو کنی.',
+  auth_pricing_note: 'Brifo رایگان است (راهنما، تقویم، کارها، یادآوری‌ها). عکس‌برداری و تحلیل نامه‌ها با هوش مصنوعی، و تولید پاسخ، بعد از ۷ روز آزمایشی رایگان نیاز به اشتراک دارد — ۲.۹۹ یورو در ماه یا ۲۰ یورو در سال، هر وقت خواستی می‌تونی لغو کنی.',
   auth_tagline: 'از هر نامه آلمانی عکس بگیر — و در چند ثانیه به زبان خودت بفهمش',
-  auth_price_line: '۷ روز رایگان · سپس ۲.۹۰ یورو در ماه · لغو در هر زمان',
+  auth_price_line: '۷ روز رایگان · سپس ۲.۹۹ یورو در ماه · لغو در هر زمان',
   /** iOS: the App Store shows the price in the buyer's own currency, so the
    * sign-in screen does not repeat a euro figure that may not match it. */
   auth_price_line_ios: '۷ روز رایگان · لغو در هر زمان',
@@ -381,10 +381,10 @@ export const fa: TranslationTable = {
   paywall_feature_organize: "استخراج خودکار قرارها، پرداخت‌ها و مهلت‌ها",
   paywall_feature_reply: "نوشتن یک پاسخ آماده به آلمانی",
   paywall_free_note: "بقیه برنامه برای همه رایگان می‌ماند: تقویم، کارها، راهنما و یادآوری‌ها.",
-  paywall_annual_compare: "به‌جای ۳۴٫۸۰ € در پرداخت ماهانه",
+  paywall_annual_compare: "به‌جای ۳۵٫۸۸ € در پرداخت ماهانه",
   paywall_plan_monthly: 'ماهانه',
   paywall_plan_annual: 'سالانه',
-  paywall_price: '۲.۹۰ €',
+  paywall_price: '۲.۹۹ €',
   paywall_price_period: 'در ماه',
   paywall_price_annual: '۲۰ €',
   paywall_price_annual_period: 'در سال',

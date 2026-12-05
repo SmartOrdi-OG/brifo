@@ -10,7 +10,7 @@ export type Plan = 'monthly' | 'annual';
 
 /** See todo.md for the open decision on what exactly a subscription gates. */
 const PLAN_CONFIG: Record<Plan, { unitAmount: number; interval: Stripe.PriceCreateParams.Recurring.Interval }> = {
-  monthly: { unitAmount: 290, interval: 'month' }, // 2.90 EUR/month
+  monthly: { unitAmount: 299, interval: 'month' }, // 2.99 EUR/month (same as iOS)
   annual: { unitAmount: 2000, interval: 'year' }, // 20 EUR/year
 };
 
@@ -34,7 +34,7 @@ function getStripe(): Stripe {
  * Set per product rather than left to the Stripe account's default, because
  * the account is shared with other apps from the same business — the default
  * has to name the company, which tells a Brifo subscriber nothing. A parent
- * seeing an unrecognised €2.90 line weeks later disputes it; the domain lets
+ * seeing an unrecognised €2.99 line weeks later disputes it; the domain lets
  * them look it up instead.
  *
  * Stripe's constraints: at most 22 characters, at least one letter, and none
