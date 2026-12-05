@@ -41,9 +41,9 @@ export const en: TranslationTable = {
   back: 'Back',
 
   auth_intro: "Sign in with your email to start using Brifo. We'll send you a code to enter here, no password needed.",
-  auth_pricing_note: 'Brifo is free (guide, calendar, tasks, reminders). Photographing and analyzing letters with AI, and generating replies, require a subscription after a 7-day free trial — €2.90/month or €20/year, cancel anytime.',
+  auth_pricing_note: 'Brifo is free (guide, calendar, tasks, reminders). Photographing and analyzing letters with AI, and generating replies, require a subscription after a 7-day free trial — €2.99/month or €20/year, cancel anytime.',
   auth_tagline: 'Photograph any German letter — and understand it in your language in seconds',
-  auth_price_line: '7 days free · then €2.90/month · cancel anytime',
+  auth_price_line: '7 days free · then €2.99/month · cancel anytime',
   /** iOS: the App Store shows the price in the buyer's own currency, so the
    * sign-in screen does not repeat a euro figure that may not match it. */
   auth_price_line_ios: '7 days free · cancel anytime',
@@ -381,10 +381,10 @@ export const en: TranslationTable = {
   paywall_feature_organize: "Appointments, payments and deadlines pulled out automatically",
   paywall_feature_reply: "A ready-to-send reply written for you in German",
   paywall_free_note: "The rest of the app stays free for everyone: calendar, tasks, guide and reminders.",
-  paywall_annual_compare: "instead of €34.80 paying monthly",
+  paywall_annual_compare: "instead of €35.88 paying monthly",
   paywall_plan_monthly: 'Monthly',
   paywall_plan_annual: 'Yearly',
-  paywall_price: '€2.90',
+  paywall_price: '€2.99',
   paywall_price_period: 'per month',
   paywall_price_annual: '€20',
   paywall_price_annual_period: 'per year',
