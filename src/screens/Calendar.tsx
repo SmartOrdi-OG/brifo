@@ -7,6 +7,7 @@ import { GuideTipCard } from '../components/GuideTip';
 import { RowMenu } from '../components/RowMenu';
 import { downloadIcsEvent } from '../lib/ics';
 import { prefillFromEvent } from '../lib/replyPrefill';
+import { EVENT_FORM_TEXT, initialLocation, missingEventFields, type RequiredEventField } from '../lib/eventForm';
 import { useLanguage } from '../context/LanguageContext';
 import { useData } from '../context/DataContext';
 import { ALL_CHILDREN, type CalendarEvent } from '../types/data';
@@ -65,7 +66,8 @@ function compareByTime(a: CalendarEvent, b: CalendarEvent): number {
 
 export function Calendar() {
   const navigate = useNavigate();
-  const { t, dir } = useLanguage();
+  const { t, dir, lang } = useLanguage();
+  const formText = EVENT_FORM_TEXT[lang];
   const bidi = useBidiText();
   const { children, events, addManualEvent, updateEvent, deleteEvent } = useData();
 
@@ -79,6 +81,9 @@ export function Calendar() {
   const [location, setLocation] = useState('');
   const [reason, setReason] = useState('');
   const [childId, setChildId] = useState<string>(ALL_CHILDREN);
+  // Required fields still empty after the last Save tap; empty until the
+  // first attempt so a fresh form does not open covered in red.
+  const [missing, setMissing] = useState<RequiredEventField[]>([]);
 
   const now = new Date();
   const today = toIsoDate(now);
@@ -194,9 +199,10 @@ export function Calendar() {
     setDate(e.date);
     setTime(e.time ?? '');
     setProvider(e.provider ?? '');
-    setLocation(e.location ?? '');
+    setLocation(initialLocation(e));
     setReason(e.reason ?? '');
     setChildId(e.childId);
+    setMissing([]);
     setShowForm(true);
   }
 
@@ -209,6 +215,7 @@ export function Calendar() {
     setLocation('');
     setReason('');
     setChildId(ALL_CHILDREN);
+    setMissing([]);
     setShowForm(false);
   }
 
@@ -221,13 +228,31 @@ export function Calendar() {
     setLocation('');
     setReason('');
     setChildId(ALL_CHILDREN);
+    setMissing([]);
     setShowForm(true);
   }
 
+  function isMissing(field: RequiredEventField): boolean {
+    return missing.includes(field);
+  }
+
+  /** Red outline on a required field that was empty at the last Save tap —
+   * and only until it has something in it again. */
+  function fieldClass(field: RequiredEventField): string | undefined {
+    if (!isMissing(field)) return undefined;
+    const value = { title, date, time, location }[field];
+    return value.trim() ? undefined : 'field-missing';
+  }
+
   function submit() {
-    if (!title.trim() || !date) return;
+    const stillMissing = missingEventFields({ title, date, time, location });
+    if (stillMissing.length > 0) {
+      setMissing(stillMissing);
+      return;
+    }
     const details = {
       time: time || undefined,
+      // No longer asked for on this form; an older event keeps the value it had.
       provider: provider.trim() || undefined,
       location: location.trim() || undefined,
       reason: reason.trim() || undefined,
@@ -290,27 +315,49 @@ export function Calendar() {
       {showForm && (
         <div className="card event-form">
           <div className="field">
-            <label>{t('calendar_event_title_label')}</label>
+            <label>{t('calendar_event_title_label')} *</label>
             {/* No example placeholders on this form: the labels above already
                 say what each field is, and worked examples here meant shipping
                 a plausible doctor's name and address to every user. */}
-            <input value={title} onChange={(e) => setTitle(e.target.value)} />
+            <input
+              value={title}
+              onChange={(e) => setTitle(e.target.value)}
+              className={fieldClass('title')}
+              aria-invalid={isMissing('title')}
+              required
+            />
           </div>
           <div className="field">
-            <label>{t('calendar_event_date_label')}</label>
-            <input type="date" value={date} onChange={(e) => setDate(e.target.value)} />
+            <label>{t('calendar_event_date_label')} *</label>
+            <input
+              type="date"
+              value={date}
+              onChange={(e) => setDate(e.target.value)}
+              className={fieldClass('date')}
+              aria-invalid={isMissing('date')}
+              required
+            />
           </div>
           <div className="field">
-            <label>{t('calendar_event_time_label')}</label>
-            <input type="time" value={time} onChange={(e) => setTime(e.target.value)} />
+            <label>{formText.timeLabel} *</label>
+            <input
+              type="time"
+              value={time}
+              onChange={(e) => setTime(e.target.value)}
+              className={fieldClass('time')}
+              aria-invalid={isMissing('time')}
+              required
+            />
           </div>
           <div className="field">
-            <label>{t('calendar_event_provider_label')}</label>
-            <input value={provider} onChange={(e) => setProvider(e.target.value)} />
-          </div>
-          <div className="field">
-            <label>{t('calendar_event_location_label')}</label>
-            <input value={location} onChange={(e) => setLocation(e.target.value)} />
+            <label>{t('calendar_event_location_label')} *</label>
+            <input
+              value={location}
+              onChange={(e) => setLocation(e.target.value)}
+              className={fieldClass('location')}
+              aria-invalid={isMissing('location')}
+              required
+            />
           </div>
           <div className="field">
             <label>{t('calendar_event_reason_label')}</label>
@@ -327,6 +374,11 @@ export function Calendar() {
               ))}
             </select>
           </div>
+          {missing.some((f) => fieldClass(f)) && (
+            <p className="event-form-error" role="alert">
+              {formText.requiredError}
+            </p>
+          )}
           <div className="event-form-actions">
             <button className="scan-btn" onClick={resetForm}>
               {t('cancel')}
