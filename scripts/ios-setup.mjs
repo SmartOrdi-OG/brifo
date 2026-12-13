@@ -24,6 +24,16 @@ if (!existsSync('ios/App')) {
     if (!existsSync('ios/App/App.xcodeproj')) throw err;
   }
 }
+// Minimum iOS 15. Capacitor 7's template says 14.0, which Xcode 27 no
+// longer accepts ("supported deployment target versions is 15.0 to 27.x"),
+// so the archive step fails. Set before `cap sync`: the sync reads this value
+// from the project to write the platform of the generated Swift package.
+const pbxTargetPath = 'ios/App/App.xcodeproj/project.pbxproj';
+writeFileSync(
+  pbxTargetPath,
+  readFileSync(pbxTargetPath, 'utf8').replace(/IPHONEOS_DEPLOYMENT_TARGET = 1[0-4]\.\d+;/g, 'IPHONEOS_DEPLOYMENT_TARGET = 15.0;'),
+);
+
 run('npx cap sync ios');
 
 // Info.plist: camera/photo permission texts (letters are photographed or
