@@ -27,7 +27,11 @@ workflows:
         XCODE_PROJECT: ios/App/App.xcodeproj
         XCODE_SCHEME: App
       node: 24
-      xcode: latest
+      # Pinned: Xcode 27 (now "latest") fails to compile the RevenueCat SDK
+      # ("ambiguous use of 'init'"). 26.6 built the App Store releases so far.
+      # Apple requires the Xcode 27 SDK from April 2027 — move up once
+      # RevenueCat ships a fix (board #43).
+      xcode: 26.6
     cache:
       cache_paths:
         - $HOME/.npm

@@ -12,6 +12,12 @@ import { existsSync, readFileSync, writeFileSync } from 'node:fs';
 
 const run = (cmd) => execSync(cmd, { stdio: 'inherit' });
 
+// The version shown in the App Store (CFBundleShortVersionString). Raise it
+// for every new App Store release: App Store Connect rejects an upload whose
+// version is not higher than the last approved one (1.0 was approved first).
+// The build number is set separately by Codemagic.
+const IOS_VERSION = '1.0.1';
+
 run('npm run build');
 if (!existsSync('ios/App')) {
   try {
@@ -24,6 +30,16 @@ if (!existsSync('ios/App')) {
     if (!existsSync('ios/App/App.xcodeproj')) throw err;
   }
 }
+// Minimum iOS 15. Capacitor 7's template says 14.0, which Xcode 27 no
+// longer accepts ("supported deployment target versions is 15.0 to 27.x"),
+// so the archive step fails. Set before `cap sync`: the sync reads this value
+// from the project to write the platform of the generated Swift package.
+const pbxTargetPath = 'ios/App/App.xcodeproj/project.pbxproj';
+writeFileSync(
+  pbxTargetPath,
+  readFileSync(pbxTargetPath, 'utf8').replace(/IPHONEOS_DEPLOYMENT_TARGET = 1[0-4]\.\d+;/g, 'IPHONEOS_DEPLOYMENT_TARGET = 15.0;'),
+);
+
 run('npx cap sync ios');
 
 // Info.plist: camera/photo permission texts (letters are photographed or
@@ -50,7 +66,12 @@ writeFileSync(plistPath, plist);
 // iPads in compatibility mode.
 const pbxPath = 'ios/App/App.xcodeproj/project.pbxproj';
 const pbx = readFileSync(pbxPath, 'utf8');
-writeFileSync(pbxPath, pbx.replace(/TARGETED_DEVICE_FAMILY = "?1,2"?;/g, 'TARGETED_DEVICE_FAMILY = 1;'));
+writeFileSync(
+  pbxPath,
+  pbx
+    .replace(/TARGETED_DEVICE_FAMILY = "?1,2"?;/g, 'TARGETED_DEVICE_FAMILY = 1;')
+    .replace(/MARKETING_VERSION = [^;]+;/g, `MARKETING_VERSION = ${IOS_VERSION};`),
+);
 
 // App icon (1024 px, no alpha channel — App Store rejects transparency) and
 // the launch screen, both rendered from SVG so no binaries live in the repo.
