@@ -64,6 +64,7 @@ export const tr: TranslationTable = {
   auth_signed_in_as: 'Giriş yapıldı:',
   settings_manage_subscription: 'Aboneliği yönet / iptal et',
   settings_manage_subscription_loading: 'Bir saniye...',
+  settings_manage_subscription_on_web: 'Bu abonelik mybrifo.com web sitesinden alındı ve oradan yönetilir: siteyi bir tarayıcıda açın, giriş yapın, sonra Ayarlar → Aboneliği yönet.',
   settings_manage_subscription_error: 'Bir sorun oluştu, tekrar dene',
 
   referral_title: 'Bir arkadaşını davet et',

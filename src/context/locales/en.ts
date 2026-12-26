@@ -64,6 +64,7 @@ export const en: TranslationTable = {
   auth_signed_in_as: 'Signed in as',
   settings_manage_subscription: 'Manage subscription / Cancel subscription',
   settings_manage_subscription_loading: 'One moment...',
+  settings_manage_subscription_on_web: 'This subscription was taken out on the mybrifo.com website and is managed there: open the site in a browser, sign in, then Settings → Manage subscription.',
   settings_manage_subscription_error: 'Something went wrong, try again',
 
   referral_title: 'Invite a friend',

@@ -63,6 +63,7 @@ export const ar = {
   auth_signed_in_as: 'مسجَّل الدخول بـ',
   settings_manage_subscription: 'إدارة الاشتراك / إلغاء الاشتراك',
   settings_manage_subscription_loading: 'لحظة...',
+  settings_manage_subscription_on_web: 'هذا الاشتراك تم على موقع mybrifo.com، وإدارته أو إلغاؤه يتمّان من هناك: من المتصفح، بعد تسجيل الدخول، عبر الإعدادات ← إدارة الاشتراك.',
   settings_manage_subscription_error: 'حدثت مشكلة، حاول مرة أخرى',
 
   referral_title: 'ادعُ صديقًا',

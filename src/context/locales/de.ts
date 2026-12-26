@@ -64,6 +64,7 @@ export const de: TranslationTable = {
   auth_signed_in_as: 'Angemeldet als',
   settings_manage_subscription: 'Abo verwalten / kündigen',
   settings_manage_subscription_loading: 'Einen Moment...',
+  settings_manage_subscription_on_web: 'Dieses Abo wurde auf der Website mybrifo.com abgeschlossen und wird dort verwaltet: die Website im Browser öffnen, anmelden, dann Einstellungen → Abo verwalten.',
   settings_manage_subscription_error: 'Es gab ein Problem, bitte versuch es noch mal',
 
   referral_title: 'Freundin einladen',

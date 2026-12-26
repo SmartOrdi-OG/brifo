@@ -64,6 +64,7 @@ export const fa: TranslationTable = {
   auth_signed_in_as: 'وارد شده با',
   settings_manage_subscription: 'مدیریت اشتراک / لغو اشتراک',
   settings_manage_subscription_loading: 'لحظه‌ای صبر کن...',
+  settings_manage_subscription_on_web: 'این اشتراک از وب‌سایت mybrifo.com گرفته شده و از همان‌جا مدیریت می‌شود: سایت را در مرورگر باز کنید، وارد شوید، سپس تنظیمات ← مدیریت اشتراک.',
   settings_manage_subscription_error: 'مشکلی پیش اومد، دوباره امتحان کن',
 
   referral_title: 'دعوت از یک دوست',
