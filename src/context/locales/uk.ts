@@ -64,6 +64,7 @@ export const uk: TranslationTable = {
   auth_signed_in_as: 'Увійшли як',
   settings_manage_subscription: 'Керувати підпискою / Скасувати підписку',
   settings_manage_subscription_loading: 'Зачекайте...',
+  settings_manage_subscription_on_web: 'Цю підписку оформлено на сайті mybrifo.com, і керують нею там: відкрийте сайт у браузері, увійдіть, потім Налаштування → Керувати підпискою.',
   settings_manage_subscription_error: 'Щось пішло не так, спробуйте ще раз',
 
   referral_title: 'Запросити друга',

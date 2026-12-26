@@ -26,6 +26,7 @@ import { pushEnabled, subscribeToPush, unsubscribeFromPush, syncPushReminders, t
 import { submitRatingToServer } from '../lib/ratings';
 import { startBillingPortal } from '../lib/subscription';
 import { sellsNothingInApp, hidesInAppPurchase } from '../lib/platform';
+import { manageSubscriptionRoute } from '../lib/manageSubscription';
 import { manageSubscription } from '../lib/iap';
 import { isNativeApp } from '../lib/native';
 import { referralLinkFor, REFERRAL_BONUS_DAYS } from '../lib/referral';
@@ -52,7 +53,17 @@ export function Settings() {
   const { theme, setTheme } = useTheme();
   const { children, letters, payments, events, todos, rating, tombstones, submitRating, restoreBackup } = useData();
   const { session, signOut } = useAuth();
-  const { active: subscriptionActive, loading: subscriptionLoading, bonusTrialDays } = useSubscription();
+  const {
+    active: subscriptionActive,
+    loading: subscriptionLoading,
+    bonusTrialDays,
+    store: subscriptionStore,
+  } = useSubscription();
+  const manageRoute = manageSubscriptionRoute({
+    active: subscriptionActive,
+    store: subscriptionStore,
+    sellsNothingInApp,
+  });
   const [referralCopied, setReferralCopied] = useState(false);
   /** Erasure is two taps: the first arms it, the second does it. */
   const [eraseArmed, setEraseArmed] = useState(false);
@@ -199,8 +210,15 @@ export function Settings() {
               {t('screen_paywall')}
             </button>
           )}
-          {/* Stripe's billing portal: not in the iOS build (see sellsNothingInApp). */}
-          {subscriptionActive && !sellsNothingInApp && (
+          {/* Which of the three shows is decided by where the subscription was
+              bought, not by the device it is read on — see lib/manageSubscription. */}
+          {manageRoute === 'app-store' && (
+            <button className="scan-btn" style={{ width: '100%', marginBottom: 10 }} onClick={manageSubscription}>
+              {t('settings_manage_subscription')}
+            </button>
+          )}
+
+          {manageRoute === 'billing-portal' && (
             <button
               className="scan-btn"
               style={{ width: '100%', marginBottom: 10 }}
@@ -210,11 +228,13 @@ export function Settings() {
               {portalLoading ? t('settings_manage_subscription_loading') : t('settings_manage_subscription')}
             </button>
           )}
-          {/* iOS: subscriptions bought through Apple are managed in the App Store. */}
-          {subscriptionActive && sellsNothingInApp && (
-            <button className="scan-btn" style={{ width: '100%', marginBottom: 10 }} onClick={manageSubscription}>
-              {t('settings_manage_subscription')}
-            </button>
+
+          {/* Plain text and no link: it tells someone how to manage a
+              subscription they already have, not a way to buy one. */}
+          {manageRoute === 'website-only' && (
+            <p style={{ fontSize: 12.5, color: 'var(--muted)', lineHeight: 1.6, marginBottom: 10 }}>
+              {t('settings_manage_subscription_on_web')}
+            </p>
           )}
           {portalError && <p style={{ fontSize: 12.5, color: 'var(--red)', fontWeight: 700, marginBottom: 10 }}>{t('settings_manage_subscription_error')}</p>}
           <button className="scan-btn" style={{ width: '100%' }} onClick={() => signOut()}>
