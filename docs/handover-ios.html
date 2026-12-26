@@ -1,0 +1,358 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Brifo — مطلوب على iOS</title>
+    <meta
+      name="claude:search"
+      content="A handover page, in Arabic with English technical terms, listing two pieces of iOS work for the Brifo app: rebuilding the iOS app so a merged subscription fix reaches users, and adding Sign in with Apple and Sign in with Google. It lists the Apple Developer and Google Cloud configuration, the Supabase provider settings, the per-platform code approach for web, Android and Capacitor iOS, and the account-linking test to run before release. Reads as a developer task brief or engineering handover note."
+    />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;800&display=swap"
+      rel="stylesheet"
+    />
+    <style>
+      :root {
+        --bg: #f5f6fb;
+        --card: #ffffff;
+        --border: #e3e5f2;
+        --text: #1c1d3a;
+        --muted: #62648a;
+        --blue: #3b82f6;
+        --purple: #8b5cf6;
+        --amber: #b45309;
+        --amber-bg: #fef6e7;
+        --red: #dc2626;
+        --red-bg: #fdeced;
+        --code-bg: #f1f2f9;
+      }
+      :root:not([data-theme='light']) {
+        @media (prefers-color-scheme: dark) {
+          --bg: #0b0b26;
+          --card: #15163a;
+          --border: #272951;
+          --text: #f2f3ff;
+          --muted: #a2a4cc;
+          --blue: #7aa7ff;
+          --purple: #a98bff;
+          --amber: #fbbf24;
+          --amber-bg: #2c2410;
+          --red: #f87171;
+          --red-bg: #2e1517;
+          --code-bg: #1d1f45;
+        }
+      }
+      :root[data-theme='dark'] {
+        --bg: #0b0b26;
+        --card: #15163a;
+        --border: #272951;
+        --text: #f2f3ff;
+        --muted: #a2a4cc;
+        --blue: #7aa7ff;
+        --purple: #a98bff;
+        --amber: #fbbf24;
+        --amber-bg: #2c2410;
+        --red: #f87171;
+        --red-bg: #2e1517;
+        --code-bg: #1d1f45;
+      }
+      * {
+        box-sizing: border-box;
+      }
+      body {
+        margin: 0;
+        background: var(--bg);
+        color: var(--text);
+        font-family: 'Cairo', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+        line-height: 1.75;
+        padding: 28px 16px 72px;
+      }
+      main {
+        max-width: 760px;
+        margin: 0 auto;
+      }
+      h1 {
+        font-size: 27px;
+        font-weight: 800;
+        margin: 0 0 6px;
+        letter-spacing: -0.3px;
+      }
+      .sub {
+        color: var(--muted);
+        font-size: 15px;
+        margin: 0 0 28px;
+      }
+      h2 {
+        font-size: 20px;
+        font-weight: 800;
+        margin: 36px 0 4px;
+      }
+      h3 {
+        font-size: 16px;
+        font-weight: 800;
+        margin: 22px 0 6px;
+      }
+      p,
+      li {
+        font-size: 15px;
+      }
+      .card {
+        background: var(--card);
+        border: 1px solid var(--border);
+        border-radius: 16px;
+        padding: 18px 20px;
+        margin: 14px 0;
+      }
+      .tag {
+        display: inline-block;
+        font-size: 12px;
+        font-weight: 800;
+        padding: 3px 11px;
+        border-radius: 999px;
+        margin-bottom: 8px;
+      }
+      .tag-ready {
+        background: color-mix(in srgb, var(--blue) 15%, transparent);
+        color: var(--blue);
+      }
+      .tag-todo {
+        background: color-mix(in srgb, var(--purple) 15%, transparent);
+        color: var(--purple);
+      }
+      code,
+      pre {
+        font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+        direction: ltr;
+        unicode-bidi: isolate;
+      }
+      code {
+        background: var(--code-bg);
+        padding: 1px 6px;
+        border-radius: 6px;
+        font-size: 13.5px;
+      }
+      pre {
+        background: var(--code-bg);
+        border: 1px solid var(--border);
+        border-radius: 12px;
+        padding: 14px 16px;
+        overflow-x: auto;
+        font-size: 13px;
+        line-height: 1.7;
+        text-align: left;
+      }
+      pre code {
+        background: none;
+        padding: 0;
+      }
+      table {
+        width: 100%;
+        border-collapse: collapse;
+        margin: 12px 0;
+        font-size: 14.5px;
+      }
+      th,
+      td {
+        text-align: right;
+        padding: 9px 12px;
+        border-bottom: 1px solid var(--border);
+        vertical-align: top;
+      }
+      th {
+        font-weight: 800;
+        color: var(--muted);
+        font-size: 13px;
+      }
+      tr:last-child td {
+        border-bottom: none;
+      }
+      .warn {
+        background: var(--red-bg);
+        border: 1px solid color-mix(in srgb, var(--red) 35%, transparent);
+        border-radius: 14px;
+        padding: 16px 20px;
+        margin: 18px 0;
+      }
+      .warn h3 {
+        margin-top: 0;
+        color: var(--red);
+      }
+      .note {
+        background: var(--amber-bg);
+        border: 1px solid color-mix(in srgb, var(--amber) 35%, transparent);
+        border-radius: 14px;
+        padding: 14px 20px;
+        margin: 16px 0;
+      }
+      ul,
+      ol {
+        padding-inline-start: 22px;
+        margin: 8px 0;
+      }
+      li {
+        margin: 5px 0;
+      }
+      .muted {
+        color: var(--muted);
+        font-size: 13.5px;
+      }
+      hr {
+        border: none;
+        border-top: 1px solid var(--border);
+        margin: 34px 0;
+      }
+    </style>
+  </head>
+  <body>
+    <main>
+      <h1>مطلوب على نسخة iOS</h1>
+      <p class="sub">شغلتان. الأولى جاهزة بالكود وتنتظر بناءً جديدًا فقط، والثانية جديدة بالكامل.</p>
+
+      <h2>١ — إعادة بناء نسخة iOS</h2>
+      <div class="card">
+        <span class="tag tag-ready">الكود جاهز على main</span>
+        <p>
+          زر «إدارة الاشتراك» داخل تطبيق iOS كان يرسل <strong>كل</strong> المشتركين إلى قائمة اشتراكات
+          Apple، بمن فيهم من اشترك على الموقع عبر Stripe. الاشتراك غير موجود هناك، فيبدو الزر معطّلًا.
+        </p>
+        <p>
+          السبب: الشاشة كانت تفرّع على <strong>الجهاز</strong> (<code>sellsNothingInApp</code>) بدل
+          <strong>مصدر الاشتراك</strong>. الخادم يعرف المصدر أصلًا ويعيد <code>store: 'app_store'</code>
+          للمشتريات داخل التطبيق فقط، لكن <code>SubscriptionContext</code> كان يُسقط الحقل.
+        </p>
+        <p>التفريع الآن في <code>src/lib/manageSubscription.ts</code> مع اختبارات:</p>
+        <table>
+          <tr>
+            <th>الاشتراك من</th>
+            <th>يُقرأ على</th>
+            <th>الوجهة</th>
+          </tr>
+          <tr>
+            <td>App Store</td>
+            <td>أي جهاز</td>
+            <td>إعدادات اشتراكات Apple</td>
+          </tr>
+          <tr>
+            <td>الموقع (Stripe)</td>
+            <td>ويب / أندرويد</td>
+            <td>بوابة Stripe</td>
+          </tr>
+          <tr>
+            <td>الموقع (Stripe)</td>
+            <td><strong>نسخة iOS</strong></td>
+            <td>نص يوضّح أين تُدار — بلا رابط</td>
+          </tr>
+        </table>
+        <p class="muted">
+          لا مكتبات جديدة ولا تغييرات أصلية. المطلوب فقط: بناء من أحدث <code>main</code>، رفع رقم
+          النسخة، والرفع إلى App Store.
+        </p>
+      </div>
+
+      <h2>٢ — تسجيل الدخول بـ Apple و Google</h2>
+      <div class="card">
+        <span class="tag tag-todo">جديد</span>
+        <p>التطبيق حاليًا بالبريد الإلكتروني فقط (رمز OTP + كلمة مرور اختيارية عبر Supabase).</p>
+        <p>
+          <strong>Apple إلزامية مع Google.</strong> قاعدة المراجعة 4.8: إذا عرض التطبيق تسجيل دخول من طرف
+          ثالث، وجب أن يعرض Sign in with Apple أيضًا. لا يمكن إضافة Google وحدها.
+        </p>
+      </div>
+
+      <div class="warn">
+        <h3>يُختبر قبل الإطلاق: انفصال الحسابات</h3>
+        <p>
+          في قاعدة البيانات <strong>13 حسابًا</strong> ببيانات حقيقية (رسائل، مواعيد، ملفات أطفال)، كلها
+          أُنشئت بالبريد.
+        </p>
+        <p>
+          إذا سجّل أحدهم دخولًا بـ Google بنفس البريد وأنشأ Supabase حسابًا <em>منفصلًا</em> بدل ربط الهوية
+          بالحساب القائم، يفتح المستخدم التطبيق فيجد بياناته اختفت.
+        </p>
+        <p><strong>الاختبار:</strong> حساب تجريبي بالبريد وفيه بيانات، ثم تسجيل دخول بـ Google بنفس العنوان، ثم فحص:</p>
+        <pre><code>select id, email from auth.users where email = '...';
+select user_id, provider from auth.identities where ...;</code></pre>
+        <p>
+          المطلوب: صف واحد في <code>auth.users</code> وهويتان في <code>auth.identities</code>. صفّان في
+          <code>auth.users</code> يعني المشكلة قائمة ولا تُطلق الميزة قبل حلّها.
+        </p>
+        <p class="muted">
+          وانتبه إلى «Hide My Email»: Apple قد تعطي عنوانًا مُرحّلًا
+          <code>@privaterelay.appleid.com</code>، ولن يطابق أي بريد قائم بأي حال.
+        </p>
+      </div>
+
+      <h3>الإعدادات — خارج الكود</h3>
+      <div class="card">
+        <p><strong>Apple Developer</strong></p>
+        <ul>
+          <li>تفعيل Sign in with Apple على App ID.</li>
+          <li>إنشاء <strong>Services ID</strong> (للويب) مع Return URL الخاص بـ Supabase.</li>
+          <li>إنشاء مفتاح <code>.p8</code>، وتسجيل Key ID و Team ID.</li>
+        </ul>
+        <p><strong>Google Cloud</strong></p>
+        <ul>
+          <li>OAuth consent screen.</li>
+          <li>Client ID للويب (مع secret) + Client ID لـ iOS.</li>
+        </ul>
+        <p><strong>Supabase → Authentication → Providers</strong></p>
+        <ul>
+          <li>Apple: الـ Services ID والمفتاح، <strong>و Bundle ID ضمن Authorized Client IDs</strong> — هذا ما يجعل الدخول الأصلي على iOS يعمل.</li>
+          <li>Google: Client ID و secret للويب، و iOS Client ID ضمن Authorized Client IDs.</li>
+          <li>Redirect URLs: <code>https://mybrifo.com/**</code> وأي custom scheme يُستخدم.</li>
+        </ul>
+      </div>
+
+      <h3>الكود — يختلف حسب البيئة</h3>
+      <div class="card">
+        <table>
+          <tr>
+            <th>البيئة</th>
+            <th>الطريقة</th>
+          </tr>
+          <tr>
+            <td>الموقع</td>
+            <td><code>supabase.auth.signInWithOAuth({ provider })</code> — إعادة توجيه عادية</td>
+          </tr>
+          <tr>
+            <td>أندرويد (TWA)</td>
+            <td>نفس الموقع. صفحة المزوّد تفتح في Custom Tab، والعودة إلى <code>mybrifo.com</code> ترجع داخل التطبيق لأنه App Link موثّق — وهذا المطلوب هنا</td>
+          </tr>
+          <tr>
+            <td>iOS (Capacitor)</td>
+            <td>
+              لا إعادة توجيه. شاشة أصلية ثم
+              <code>supabase.auth.signInWithIdToken({ provider, token })</code>. تحتاج إضافتَي Capacitor
+              (Apple Sign-In و Google Auth) وتعديل <code>Info.plist</code>
+            </td>
+          </tr>
+          <tr>
+            <td>Telegram Mini App</td>
+            <td>إعادة التوجيه غير عملية — يُقترح إخفاء الزرّين عبر <code>isTelegramMiniApp</code></td>
+          </tr>
+        </table>
+        <p class="muted">
+          الأزرار تُضاف في <code>src/components/AuthGate.tsx</code> فوق نموذج البريد. منطق «أي مزوّدين
+          يُعرضون» يُفضَّل وضعه في ملف مستقل تحت <code>src/lib/</code> مع اختبارات، على نمط
+          <code>platform.ts</code> و <code>manageSubscription.ts</code>.
+        </p>
+      </div>
+
+      <h3>ترتيب مقترح</h3>
+      <ol>
+        <li>اختبار انفصال الحسابات أولًا — إن فشل، لا معنى لبقية العمل.</li>
+        <li>الويب وأندرويد: أبسط، ويغطي أغلب المستخدمين الحاليين.</li>
+        <li>iOS: يحتاج مكتبات أصلية ونسخة جديدة ومراجعة من Apple.</li>
+      </ol>
+
+      <hr />
+      <p class="muted">
+        الشغلة الأولى مدموجة على <code>main</code> وتعمل على الويب وأندرويد الآن. لا تصل إلى iOS إلا ببناء
+        جديد، لأن ملفات نسخة iOS مجمّدة داخل التطبيق.
+      </p>
+    </main>
+  </body>
+</html>
