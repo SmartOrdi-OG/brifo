@@ -16,7 +16,7 @@ const run = (cmd) => execSync(cmd, { stdio: 'inherit' });
 // for every new App Store release: App Store Connect rejects an upload whose
 // version is not higher than the last approved one (1.0 was approved first).
 // The build number is set separately by Codemagic.
-const IOS_VERSION = '1.0.1';
+const IOS_VERSION = '1.0.2';
 
 run('npm run build');
 if (!existsSync('ios/App')) {
@@ -52,6 +52,10 @@ const entries = {
   NSPhotoLibraryUsageDescription:
     '<string>Brifo lets you pick a photo of a letter from your library so it can be read and explained.</string>',
   ITSAppUsesNonExemptEncryption: '<false/>',
+  // Google sign-in returns to the app through com.mybrifo.app://auth/callback
+  // (see src/lib/socialAuth.ts).
+  CFBundleURLTypes:
+    '<array>\n\t\t<dict>\n\t\t\t<key>CFBundleURLName</key>\n\t\t\t<string>com.mybrifo.app</string>\n\t\t\t<key>CFBundleURLSchemes</key>\n\t\t\t<array>\n\t\t\t\t<string>com.mybrifo.app</string>\n\t\t\t</array>\n\t\t</dict>\n\t</array>',
 };
 for (const [key, value] of Object.entries(entries)) {
   if (plist.includes(`<key>${key}</key>`)) continue;
@@ -59,6 +63,24 @@ for (const [key, value] of Object.entries(entries)) {
   plist = `${plist.slice(0, at)}\t<key>${key}</key>\n\t${value}\n${plist.slice(at)}`;
 }
 writeFileSync(plistPath, plist);
+
+// Sign in with Apple needs its entitlement in the signed app; the capability
+// is switched on for com.mybrifo.app in the Developer portal, so Codemagic's
+// freshly fetched profile carries it too.
+writeFileSync(
+  'ios/App/App/App.entitlements',
+  `<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+<plist version="1.0">
+<dict>
+\t<key>com.apple.developer.applesignin</key>
+\t<array>
+\t\t<string>Default</string>
+\t</array>
+</dict>
+</plist>
+`,
+);
 
 // iPhone only. Brifo's layout is built for a phone; as a universal app App
 // Store Connect also demands 13-inch iPad screenshots and review would judge
@@ -70,7 +92,12 @@ writeFileSync(
   pbxPath,
   pbx
     .replace(/TARGETED_DEVICE_FAMILY = "?1,2"?;/g, 'TARGETED_DEVICE_FAMILY = 1;')
-    .replace(/MARKETING_VERSION = [^;]+;/g, `MARKETING_VERSION = ${IOS_VERSION};`),
+    .replace(/MARKETING_VERSION = [^;]+;/g, `MARKETING_VERSION = ${IOS_VERSION};`)
+    // Point the app target's build settings at the entitlements file written
+    // above (only the blocks that carry the app's bundle id, i.e. the App target).
+    .replace(/(\n(\s*)PRODUCT_BUNDLE_IDENTIFIER = com\.mybrifo\.app;)/g, (m, _all, indent) =>
+      pbx.includes('CODE_SIGN_ENTITLEMENTS') ? m : `\n${indent}CODE_SIGN_ENTITLEMENTS = App/App.entitlements;${m}`,
+    ),
 );
 
 // App icon (1024 px, no alpha channel — App Store rejects transparency) and
