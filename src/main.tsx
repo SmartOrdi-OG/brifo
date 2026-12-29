@@ -13,10 +13,15 @@ import { ErrorBoundary } from './components/ErrorBoundary'
 import { enableServiceWorkerAutoReload } from './lib/swAutoReload'
 import { installErrorReporting } from './lib/reportError'
 import { installNativeApiBase } from './lib/native'
+import { installNativeAuthCallback, installSocialReferralRedeem } from './lib/socialAuth'
 
 // First of all: in the iOS app, relative /api/ calls must reach the real
 // backend before anything (error reporting included) makes one.
 installNativeApiBase()
+
+// iOS app: Google sign-in comes back through a custom-scheme link.
+installNativeAuthCallback()
+installSocialReferralRedeem()
 
 // Before the first render, so a fault during start-up is reported too — that
 // is the one that takes the screen blank with nothing on it to report from.
