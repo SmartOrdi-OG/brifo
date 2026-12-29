@@ -6,6 +6,7 @@ import { isRtlLang } from '../context/translations';
 import { isolateBidiRuns } from '../lib/bidiText';
 import { LanguagePicker } from './LanguagePicker';
 import { BrifoWordmark } from './BrifoWordmark';
+import { SocialSignIn } from './SocialSignIn';
 import { isNativeIos } from '../lib/native';
 import type { TranslationKey } from '../context/translations';
 import './AuthGate.css';
@@ -327,6 +328,7 @@ export function AuthGate() {
           </form>
         ) : (
           <form key="email-code-step" onSubmit={handleSendCode} noValidate style={formStyle}>
+            <SocialSignIn />
             <p style={{ color: 'var(--muted)', fontSize: 14 }}>{t('auth_intro')}</p>
             <input
               type="email"
@@ -361,6 +363,7 @@ export function AuthGate() {
         )
       ) : (
         <form key="password-step" onSubmit={handlePasswordLogin} noValidate style={formStyle}>
+          <SocialSignIn />
           <p style={{ color: 'var(--muted)', fontSize: 14 }}>{t('auth_intro_password')}</p>
           <input
             type="email"
